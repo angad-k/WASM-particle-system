@@ -104,3 +104,33 @@ const updateParticles = async (delta) => {
 
     requestAnimationFrame(updateParticles)
 }
+
+// Start on load with the values already in the inputs. Until a mouse or finger
+// moves, the particles chase a point drawing a slow figure eight round the centre.
+let pointerSeen = false;
+const idleTarget = (time) => {
+    if (pointerSeen) return;
+    const cx = window.innerWidth / 2, cy = window.innerHeight / 2, r = Math.min(cx, cy) * 0.6;
+    mousePos = { x: cx + r * Math.sin(time / 1400), y: cy + r * 0.5 * Math.sin(time / 700) };
+    requestAnimationFrame(idleTarget);
+}
+const startOnLoad = () => {
+    requestAnimationFrame(idleTarget);
+    start();
+}
+Module.onRuntimeInitialized = () => {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startOnLoad);
+    else startOnLoad();
+}
+document.onmousemove = (event) => {
+    pointerSeen = true;
+    handleMouseMove(event);
+}
+const handleTouch = (event) => {
+    const touch = event.touches[0];
+    if (!touch) return;
+    pointerSeen = true;
+    mousePos = { x: touch.pageX, y: touch.pageY };
+}
+document.addEventListener("touchstart", handleTouch, { passive: true });
+document.addEventListener("touchmove", handleTouch, { passive: true });

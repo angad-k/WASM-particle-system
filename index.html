@@ -1,13 +1,14 @@
 <html>
+    <title>WASM Particle System</title>
     <script src = 'particles.js'></script>
     <script src = 'particlerunner.js'></script>
     <body style="background-color: black; color: white; overflow: hidden;">
         <label for="n">N (no. of particles)</label>
-        <input id="n" type="number"> <br><br>
+        <input id="n" type="number" value="900"> <br><br>
         <label for="f">f (directly proportional to force)</label>
-        <input id="f" type="number"> <br><br>
+        <input id="f" type="number" value="40"> <br><br>
         <label for="max_speed">max speed</label>
-        <input id="max_speed" type="number"> <br><br>
+        <input id="max_speed" type="number" value="6"> <br><br>
         <button onclick="start()">Restart</button>
     </body>
 </html>
